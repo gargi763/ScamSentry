@@ -1,0 +1,153 @@
+export const AWARENESS_TOPICS = [
+  {
+    id: 'fake-kyc',
+    title: 'Fake Bank KYC Scams',
+    category: 'Account Takeover',
+    severity: 'High',
+    summary: 'Urgent SMS or WhatsApp alerts threaten to freeze your account unless you update KYC/PAN immediately via an unofficial link.',
+    example: '“Dear Customer, your SBI account will be blocked today. Complete KYC at http://sbi-kyc-update.xyz within 2 hours.”',
+    redFlags: [
+      'Threats of immediate account blocking or SIM deactivation.',
+      'Links using misspelled domains or unusual TLDs like .xyz or .top.',
+      'Requests to upload Aadhaar/PAN scans on third-party web forms.',
+    ],
+    prevention: [
+      'Banks never send personal links urging instant KYC via WhatsApp.',
+      'Check KYC status only inside your official banking app or at a physical branch.',
+      'Never share OTPs or login credentials after tapping an SMS link.',
+    ],
+  },
+  {
+    id: 'phishing',
+    title: 'Phishing Links & Lookalikes',
+    category: 'Credential Theft',
+    severity: 'High',
+    summary: 'Fraudulent web pages mimic official bank, tax, or shopping sites to silently harvest passwords, card numbers, and OTPs.',
+    example: '“Income Tax Refund Approved: Login at https://incometax-refund-portal.top/claim to verify debit card details.”',
+    redFlags: [
+      'Root domain does not match the official organisation domain.',
+      'Heavy use of hyphens, nested subdomains, or HTTP (non-HTTPS).',
+      'Unexpected prizes, refunds, or policy updates pushing fast logins.',
+    ],
+    prevention: [
+      'Read the root domain from right to left (e.g., before the first single slash).',
+      'Use official bookmarks or apps instead of tapping links inside notifications.',
+      'Enable two-factor authentication and transaction alerts on every account.',
+    ],
+  },
+  {
+    id: 'upi-fraud',
+    title: 'UPI Collect & Refund Fraud',
+    category: 'Payment Fraud',
+    severity: 'High',
+    summary: 'Attackers send fake “receive money” collect requests or pretend you must approve a request to collect a refund or marketplace payment.',
+    example: '“Buyer sent Rs 8,000 advance. Approve the UPI request and enter your PIN to accept money into your bank account.”',
+    redFlags: [
+      'Any instruction telling you to enter your UPI PIN to receive funds.',
+      'Collect requests labelled “Refund”, “Cashback”, or “Verification Fee”.',
+      'Urgent calls pressuring you to stay on the line while approving.',
+    ],
+    prevention: [
+      'Remember the golden rule: UPI PIN is ONLY for sending money, never receiving.',
+      'Decline unexpected collect requests from unknown VPAs immediately.',
+      'Set conservative daily UPI transaction limits inside your payment app.',
+    ],
+  },
+  {
+    id: 'qr-scams',
+    title: 'Malicious QR Code Scams',
+    category: 'Payment Fraud',
+    severity: 'High',
+    summary: 'Scammers share manipulated QR codes claiming they deposit refunds, lottery prizes, or second-hand sale payments.',
+    example: 'A “buyer” sends a WhatsApp QR image labelled “₹12,500 Payment Received — Scan to Credit Account”.',
+    redFlags: [
+      'Receiving a QR code from someone claiming they want to pay you.',
+      'QR code redirects to an APK download or shortened website URL.',
+      'Payee name shown in your UPI app looks unrelated or personal.',
+    ],
+    prevention: [
+      'Never scan a QR code to receive money or cashback.',
+      'Always read the payee name and amount inside your UPI app before entering a PIN.',
+      'Inspect physical merchant QR stickers for tampering before scanning.',
+    ],
+  },
+  {
+    id: 'investment-scams',
+    title: 'Investment & VIP Task Scams',
+    category: 'Financial Fraud',
+    severity: 'High',
+    summary: 'WhatsApp/Telegram groups advertise guaranteed daily stock, IPO, or crypto profits, sometimes paying small fake returns first to build trust.',
+    example: '“VIP Trading Desk: Earn Rs 5,000 daily with 100% risk-free profit and pre-IPO allotment guaranteed!”',
+    redFlags: [
+      'Promises of guaranteed, fixed, or “risk-free” high returns.',
+      'Requests to transfer funds to rotating personal bank accounts.',
+      'Unregulated trading apps installed via APK or external browser links.',
+    ],
+    prevention: [
+      'Verify advisors and brokers on SEBI\'s official portal before investing.',
+      'Avoid random WhatsApp/Telegram investment groups promising rapid returns.',
+      'Never install sideloaded trading APK files sent over chat.',
+    ],
+  },
+  {
+    id: 'fake-customer-care',
+    title: 'Fake Customer-Care Numbers',
+    category: 'Impersonation',
+    severity: 'Medium',
+    summary: 'Fraudsters plant personal mobile numbers in search results, social posts, and SMS replies pretending to be official bank or e-commerce support.',
+    example: '“For instant courier refund, call our executive on +91 91234 77880 and install QuickSupport.”',
+    redFlags: [
+      'Standard 10-digit mobile numbers advertised as official national helplines.',
+      'Support agents asking you to install AnyDesk, TeamViewer, or QuickSupport.',
+      'Requests for a ₹1 or ₹10 “verification payment” to process a refund.',
+    ],
+    prevention: [
+      'Get helpline numbers exclusively from the back of your card or official app.',
+      'Disconnect immediately if any support agent mentions screen sharing.',
+      'Never transfer money to “verify” or “release” a pending refund.',
+    ],
+  },
+  {
+    id: 'otp-theft',
+    title: 'OTP & Credential Theft',
+    category: 'Account Takeover',
+    severity: 'Critical',
+    summary: 'Scammers impersonate bank fraud desks claiming an unauthorized payment is happening and ask for the OTP to “cancel” it.',
+    example: '“Rs 29,999 debit initiated on your card! Reply with the 6-digit OTP immediately to stop the charge.”',
+    redFlags: [
+      'Requests to read out, forward, or reply with an SMS OTP.',
+      'SMS text actually shows a debit, login, or SIM-swap verification code.',
+      'Caller pressures you not to hang up or check your official bank app.',
+    ],
+    prevention: [
+      'Read the entire OTP SMS carefully — it tells you the exact purpose and amount.',
+      'No bank officer ever asks for an OTP to block, reverse, or cancel a transaction.',
+      'Enable SIM lock / PIN and avoid forwarding SMS messages to unknown numbers.',
+    ],
+  },
+  {
+    id: 'social-engineering',
+    title: 'Social Engineering & Digital Arrest',
+    category: 'Manipulation',
+    severity: 'High',
+    summary: 'Attackers impersonate police, customs, cyber cell officers, or distressed relatives to induce fear, panic, or urgency and force compliance.',
+    example: '“Parcel seized with illegal items. You are under digital arrest — stay on video call, tell no one, and transfer deposit now.”',
+    redFlags: [
+      'Claims of “digital arrest” over WhatsApp or Skype video calls.',
+      'Orders to stay isolated, keep matters secret, or stay on call.',
+      'Demands for immediate bail, customs clearance, or verification transfers.',
+    ],
+    prevention: [
+      'Law enforcement in India never conducts “digital arrest” or demands money on calls.',
+      'Hang up, pause, and consult a trusted family member or local police station.',
+      'Report coercion or financial fraud via 1930 or cybercrime.gov.in immediately.',
+    ],
+  },
+]
+
+export const DASHBOARD_SAFETY_TIPS = [
+  'Never enter your UPI PIN or scan a QR code to receive money or refunds.',
+  'Always inspect the root domain right before the first "/" in banking links.',
+  'Legitimate banks never ask for OTPs, CVVs, or screen-sharing apps like AnyDesk.',
+  'In case of financial fraud in India, immediately call 1930 or visit cybercrime.gov.in.',
+]
